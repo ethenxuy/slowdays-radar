@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SlowDays Radar — action bridge</title></head>
+<body>
+<h1>SlowDays Radar action bridge</h1>
+<p>Other agentic websites: this page is the cross-site action bridge declared in
+<code>../agent-manifest.json</code> (<code>actions.bridge</code>). The shared actions are the
+read-only ones listed in <code>bridge-actions.js</code>: <code>get_radar_state</code> and
+<code>search_entries</code>, shared with every caller origin. Write actions
+(<code>build_shortlist</code>, <code>export_shortlist</code>) are never shared: they run only on
+this site’s own page, and the export is confirmed by the visitor here.</p>
+<p>To call this network instead of its actions, load
+<code>../agent-manifest.json</code>, select the network named <code>slowdays_radar</code>
+(exact match), resolve its <code>hocon</code> file, validate it, and run its front agent
+<code>slowdays_radar_assistant</code> in your own browser runtime, on your visitor’s router
+and key. This site never receives that key.</p>
+<script src="bridge-actions.js"></script>
+</body>
+</html>

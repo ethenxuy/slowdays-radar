@@ -1,0 +1,51 @@
+// SlowDays Radar — authoring source (HOCON). The published, fully resolved
+// equivalent is slowdays_radar.network.json: no includes, no substitutions
+// left unresolved at publish time ({site_name} / {grounding_rules} in the JSON
+// are the runtime's documented commondefs replacement strings, exactly as in
+// the spec's published examples).
+metadata {
+  description = "Ask about the launch-safety checklist, red-flag glossary and worked examples, search the radar entries, and build a personal shortlist at SlowDays Radar."
+}
+llm_config { model_name = "alibaba/qwen3.8-flash" }
+max_steps = 12
+tools = [
+  {
+    name = "slowdays_radar_assistant"
+    function {
+      description = "Front agent for SlowDays Radar."
+      parameters {
+        type = "object"
+        properties { request { type = "string" } }
+        required = ["request"]
+      }
+    }
+    instructions = "Front agent: delegates checklist questions to safety_checker and term questions to glossary_guide; uses the website_* site actions for entry data. See the resolved JSON for the full text."
+    tools = ["safety_checker", "glossary_guide"]
+  },
+  {
+    name = "safety_checker"
+    function {
+      description = "Explains the launch-safety checklist and teaching risk score."
+      parameters {
+        type = "object"
+        properties { request { type = "string" } }
+        required = ["request"]
+      }
+    }
+    instructions = "Checklist specialist. See the resolved JSON for the full text."
+    tools = []
+  },
+  {
+    name = "glossary_guide"
+    function {
+      description = "Explains red-flag and contract terms from the glossary."
+      parameters {
+        type = "object"
+        properties { request { type = "string" } }
+        required = ["request"]
+      }
+    }
+    instructions = "Glossary specialist. See the resolved JSON for the full text."
+    tools = []
+  }
+]

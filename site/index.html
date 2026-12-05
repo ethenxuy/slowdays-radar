@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlowDays Radar — Launch-Safety Checklist &amp; Agentic Assistant</title>
+<meta name="description" content="A small open agentic website: a BSC launch-safety checklist, red-flag glossary and worked examples, with a browser agent network you can run on your own AI key.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>SlowDays Radar</h1>
+  <p class="tag">Launch-safety education for new token launches: a checklist, a red-flag glossary, and worked examples. No live prices, no wallet, no trading — and an open agent network that runs in your browser, on your own AI key.</p>
+  <p class="links">Agent network: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="slowdays_radar.network.json">slowdays_radar.network.json</a> · <a href="links.json">links.json</a></p>
+</header>
+
+<main>
+  <section aria-labelledby="entries-h">
+    <h2 id="entries-h">Worked example entries</h2>
+    <p>Teaching examples written for this page. They are not real tokens and not recommendations. The teaching score counts how many of the six checklist items an example passes.</p>
+    <div id="entries"></div>
+  </section>
+
+  <section aria-labelledby="checklist-h">
+    <h2 id="checklist-h">The six-point launch-safety checklist</h2>
+    <ol id="checklist"></ol>
+  </section>
+
+  <section aria-labelledby="glossary-h">
+    <h2 id="glossary-h">Red-flag glossary</h2>
+    <dl id="glossary"></dl>
+  </section>
+
+  <section aria-labelledby="shortlist-h">
+    <h2 id="shortlist-h">Your shortlist</h2>
+    <p id="shortlist-empty">Empty for now. Add a worked example with its button, or ask the assistant to add one.</p>
+    <ul id="shortlist"></ul>
+    <button id="export-btn" type="button">Export shortlist (asks you to confirm)</button>
+  </section>
+
+  <section aria-labelledby="ask-h" class="assistant">
+    <h2 id="ask-h">Ask SlowDays Radar</h2>
+    <p>This assistant is the site’s agent network (<code>slowdays_radar</code>, front agent <code>slowdays_radar_assistant</code>) running in your browser by <code>runtime/runtime.js</code>. With no key saved it answers from this page’s own data in a labelled local mode. With your key it runs the full three-agent network on the provider you choose.</p>
+    <div id="chat" aria-live="polite"></div>
+    <form id="ask-form">
+      <label for="ask-input">Your question</label>
+      <input id="ask-input" type="text" placeholder="What should I check before I mint a new token?" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+    <p class="samples">Try: <button type="button" class="sample">What does honeypot mean?</button>
+    <button type="button" class="sample">Search the radar for entries with a verified contract</button>
+    <button type="button" class="sample">Add the worked example with the lowest teaching score to my shortlist</button></p>
+
+    <details id="settings">
+      <summary>⚙ AI model settings (bring your own key)</summary>
+      <p>Your key stays in this browser (this origin’s local storage), is sent only to the provider URL below, and is never sent to this site’s host or to any other site. Use a key with a spending limit.</p>
+      <label>API key <input id="key" type="password" autocomplete="off" placeholder="Paste your key"></label>
+      <label>Model <input id="model" type="text" value="alibaba/qwen3.8-flash"></label>
+      <label>Provider URL <input id="baseurl" type="text" value="https://api.otari.ai/api/v1"></label>
+      <p class="hint">Defaults are Mozilla Otari with <code>alibaba/qwen3.8-flash</code>. Other OpenAI-compatible providers that allow browser calls also work, for example OpenRouter (<code>https://openrouter.ai/api/v1</code>) or OpenAI (<code>https://api.openai.com/v1</code>).</p>
+      <button id="save-setup" type="button">Save and start</button>
+      <button id="delete-setup" type="button">Delete setup</button>
+      <p id="setup-status" role="status"></p>
+    </details>
+
+    <details>
+      <summary>Execution trace (what the runtime did, no secrets)</summary>
+      <ul id="trace"></ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>SlowDays Radar is an educational page by the SlowDaysLab channel. Teaching scores describe only this page’s worked examples. Nothing here is financial advice. Open agentic website — MVP Profile 0.3: manifest, network JSON, browser runtime and site actions are all public files in this folder.</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="site-actions.js"></script>
+<script src="runtime/runtime.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

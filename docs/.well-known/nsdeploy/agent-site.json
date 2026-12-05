@@ -1,0 +1,1 @@
+{"description":"Optional discovery metadata (spec section 3.3: not required for conformance). Points at the site manifest and its one published network.","manifest":"../../agent-manifest.json","networks":[{"front_man":"slowdays_radar_assistant","name":"slowdays_radar","network_file":"../../slowdays_radar.network.json"}],"site":"SlowDays Radar","spec_profile":"MVP Profile 0.3"}

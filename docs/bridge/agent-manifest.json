@@ -1,0 +1,1 @@
+{"brand":"SlowDays Radar Assistant","networks":[{"description":"Ask about the launch-safety checklist, red-flag glossary and worked examples, search the radar entries, and build a personal shortlist.","front_man":"slowdays_radar_assistant","hocon":"../slowdays_radar.network.json","name":"slowdays_radar"}]}

@@ -117,24 +117,14 @@ git remote add origin https://github.com/ethenxuy/slowdays-radar.git
 git push -u origin main
 
 # 3. Turn on GitHub Pages: repo → Settings → Pages →
-#    Source: Deploy from a branch → Branch: main, folder: / (root) is WRONG for this layout;
-#    use branch: main, folder: /site  ← GitHub Pages only offers /(root) or /docs.
+#    Source: Deploy from a branch → Branch: main → Folder: /docs → Save
 ```
 
-⚠ Pages folder problem, solved in advance: GitHub Pages can only publish
-`/(root)` or `/docs`. **Use the prepared layout instead:** the deploy script
-below copies `site/` into `docs/` on a `gh-pages`-style second commit — or
-simpler, run this once before pushing and push both:
-
-```shell
-cd ~/workspace/earning-sweep-dec5/cognizant
-rm -rf docs && cp -r site docs && touch docs/.nojekyll
-git add docs && git commit -m "Publish site/ as docs/ for GitHub Pages" && git push
-# Then: Settings → Pages → Branch: main → Folder: /docs → Save
-```
-
-(`site/.nojekyll` is already in place so `.well-known/` and `_headers` are
-served as-is; `_headers` itself only matters for a Cloudflare Pages mirror.)
+Pages folder note: GitHub Pages can only publish `/(root)` or `/docs`, so a
+copy of `site/` is **already committed as `docs/`** in this repo (with
+`.nojekyll`, so `.well-known/` is served as-is; `_headers` inside it only
+matters for a Cloudflare Pages mirror). If you later edit `site/`, refresh the
+copy before pushing: `rm -rf docs && cp -r site docs && git add docs && git commit -m "Refresh Pages copy" && git push`.
 
 Then verify — these must all return 200 and the validator must pass:
 
